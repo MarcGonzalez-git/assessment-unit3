@@ -172,3 +172,112 @@ const feedbackMessage = document.getElementById("feedback-message");
 const exampleElement = document.getElementById("example");
 
 const finalScoreElement = document.getElementById("final-score");
+
+
+// Shuffle questions randomly
+function shuffleQuestions(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+
+// Start quiz
+function startQuiz() {
+    questions = shuffleQuestions(idioms);
+    currentQuestionIndex = 0;
+    score = 0;
+
+    startScreen.hidden = true;
+    resultsScreen.hidden = true;
+    quizScreen.hidden = false;
+
+    showQuestion();
+}
+
+
+// Show current question
+function showQuestion() {
+    const question = questions[currentQuestionIndex];
+
+    progressElement.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+
+    scoreElement.textContent = `Score: ${score}`;
+
+    idiomElement.textContent = question.idiom;
+    contextElement.textContent = question.context;
+
+    optionsElement.innerHTML = "";
+    feedbackElement.hidden = true;
+
+    question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+            checkAnswer(index);
+        });
+
+        optionsElement.appendChild(button);
+    });
+}
+
+
+// Check selected answer
+function checkAnswer(selectedAnswer) {
+    const question = questions[currentQuestionIndex];
+    const buttons = optionsElement.querySelectorAll("button");
+
+    const isCorrect = selectedAnswer === question.correctAnswer;
+
+    if (isCorrect) {
+        score++;
+        feedbackMessage.textContent = "Correct!";
+    } else {
+        feedbackMessage.textContent = `Incorrect. The correct answer is: ${question.options[question.correctAnswer]}`;
+    }
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    scoreElement.textContent = `Score: ${score}`;
+
+    exampleElement.textContent = `Example: ${question.example}`;
+
+    feedbackElement.hidden = false;
+
+    if (currentQuestionIndex === questions.length - 1) {
+        nextButton.textContent = "See Results";
+    } else {
+        nextButton.textContent = "Next";
+    }
+}
+
+
+// Move to next question
+function nextQuestion() {
+    currentQuestionIndex++;
+
+    if (currentQuestionIndex < questions.length) {
+        showQuestion();
+    } else {
+        showResults();
+    }
+}
+
+
+// Show final results
+function showResults() {
+    quizScreen.hidden = true;
+    resultsScreen.hidden = false;
+
+    const percentage = Math.round((score / questions.length) * 100);
+
+    finalScoreElement.textContent = `Your score: ${score} / ${questions.length} (${percentage}%)`;
+}
+
+
+// Button events
+startButton.addEventListener("click", startQuiz);
+nextButton.addEventListener("click", nextQuestion);
+restartButton.addEventListener("click", startQuiz);
