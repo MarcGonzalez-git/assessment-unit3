@@ -4,12 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Idioms in Context</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <script src="script.js"></script>
 </head>
 <body>
 
-    <h1>Idioms in Context</h1>
+    <main>
+        <h1>Idioms in Context</h1>
+
+        <!-- Start screen -->
+        <section id="start-screen">
+            <button id="start-button">Start Quiz</button>
+        </section>
+
+        <!-- Quiz screen -->
+        <section id="quiz-screen" hidden>
+            <p id="progress"></p>
+            <p id="score"></p>
+
+            <h2 id="idiom"></h2>
+            <p id="context"></p>
+
+            <div id="options"></div>
+
+            <div id="feedback" hidden>
+                <p id="feedback-message"></p>
+                <p id="example"></p>
+                <button id="next-button">Next</button>
+            </div>
+        </section>
+
+        <!-- Results screen -->
+        <section id="results-screen" hidden>
+            <h2>Quiz Completed!</h2>
+            <p id="final-score"></p>
+            <button id="restart-button">Play Again</button>
+        </section>
+    </main>
 
 </body>
 </html>
