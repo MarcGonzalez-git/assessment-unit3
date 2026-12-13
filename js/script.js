@@ -1,4 +1,4 @@
-
+// Idioms array
 const idioms = [
     {
         idiom: "Break the ice",
@@ -145,3 +145,30 @@ const idioms = [
     }
 
 ];
+
+
+// Quiz variables
+let questions = [];
+let currentQuestionIndex = 0;
+let score = 0;
+
+// HTML elements
+const startScreen = document.getElementById("start-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const resultsScreen = document.getElementById("results-screen");
+
+const startButton = document.getElementById("start-button");
+const nextButton = document.getElementById("next-button");
+const restartButton = document.getElementById("restart-button");
+
+const progressElement = document.getElementById("progress");
+const scoreElement = document.getElementById("score");
+const idiomElement = document.getElementById("idiom");
+const contextElement = document.getElementById("context");
+const optionsElement = document.getElementById("options");
+
+const feedbackElement = document.getElementById("feedback");
+const feedbackMessage = document.getElementById("feedback-message");
+const exampleElement = document.getElementById("example");
+
+const finalScoreElement = document.getElementById("final-score");
